@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة مؤشر الكتلة والسعرات</title>
+<meta name="claude:search" content="حاسبة تغذية بالعربية: تدخل السن والوزن والطول والنوع ومستوى النشاط، فتحسب مؤشر كتلة الجسم ونسبة الزيادة عن الوزن المثالي ومعدل الحرق والسعرات اليومية، وتقترح سعرات للتخسيس وتوزعها على الوجبات مع جرامات البروتين والكارب والدهون، بهوية منظومة دكتور دايت.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#12302f;--mute:#5d7573;--line:#d5e0de;--acc:#0f6b66;--acc2:#e0a030;--ok:#2e8b57;--warn:#c77d12;--bad:#b8402f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b1a;--card:#162826;--ink:#e6f1ef;--mute:#92aeab;--line:#2a4240;--acc:#4cc2b8;--acc2:#e8b04a;--ok:#5cc58a;--warn:#e8b04a;--bad:#ee7a67;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b1a;--card:#162826;--ink:#e6f1ef;--mute:#92aeab;--line:#2a4240;--acc:#4cc2b8;--acc2:#e8b04a;--ok:#5cc58a;--warn:#e8b04a;--bad:#ee7a67;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;font-weight:800;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.full{grid-column:1/-1}
+.seg{display:flex;gap:8px}
+.seg input{position:absolute;opacity:0}
+.seg label{flex:1;text-align:center;margin:0;padding:10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.seg input:focus-visible+label{outline:2px solid var(--acc);outline-offset:1px}
+.go{width:100%;margin-top:16px;padding:12px;font:inherit;font-weight:800;font-size:1.05rem;background:var(--acc);color:var(--card);border:0;border-radius:10px;cursor:pointer}
+.err{color:var(--bad);margin:10px 0 0;min-height:1.2em;font-size:.9rem}
+#out{display:none}
+.bmi{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bmi b{font-size:3rem;font-weight:800;line-height:1}
+.tag{font-weight:800}
+.bar{position:relative;height:10px;border-radius:5px;margin:16px 0 6px;background:linear-gradient(to left,#b8402f 0%,#c77d12 30%,#2e8b57 55%,#c77d12 78%,#6aa6d8 100%);direction:ltr}
+.bar i{position:absolute;top:-5px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.scale{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mute);direction:ltr}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat span{display:block;font-size:.8rem;color:var(--mute)}
+.stat b{font-size:1.25rem}
+h2{font-size:1.1rem;margin:0 0 8px}
+.meal{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.meal:last-child{border:0}
+.note{font-size:.82rem;color:var(--mute);margin:10px 0 0}
+.hide{display:none}
+.brand{display:flex;align-items:center;gap:12px;padding:12px 0 14px;border-bottom:2px solid var(--acc);margin-bottom:12px}.logo{width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:1.9rem;font-weight:800;flex:none}.brand b{display:block;font-size:1.25rem;font-weight:800;line-height:1.3}.brand span{color:var(--mute);font-size:.85rem}.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}.meal{flex-wrap:wrap}.mm{flex-basis:100%;font-style:normal;font-size:.8rem;color:var(--mute)}footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:8px}footer a{color:var(--acc);font-weight:600}</style>
+</head>
+<body>
+<main>
+<div class="brand"><div class="logo" aria-hidden="true">د</div><div><b>دكتور دايت</b><span>الدكتور رامي عطية، استشاري التغذية العلاجية</span></div></div>
+<h1>حاسبة الوزن والسعرات</h1>
+<p class="sub">اكتب بياناتك وهتعرف مؤشر كتلة الجسم، معدل الحرق، واحتياجك اليومي من السعرات.</p>
+
+<div class="card">
+<div class="grid">
+<div class="full"><label>النوع</label>
+<div class="seg"><input type="radio" name="sex" id="m" value="m" checked><label for="m">ذكر</label><input type="radio" name="sex" id="f" value="f"><label for="f">أنثى</label></div></div>
+<div><label for="age">السن (سنة)</label><input id="age" type="number" inputmode="numeric" min="15" max="100"></div>
+<div><label for="h">الطول (سم)</label><input id="h" type="number" inputmode="decimal" min="120" max="230"></div>
+<div class="full"><label for="w">الوزن (كجم)</label><input id="w" type="number" inputmode="decimal" min="30" max="300"></div>
+<div class="full"><label for="act">مستوى النشاط</label>
+<select id="act">
+<option value="1.2">قليل الحركة (شغل مكتبي، بدون رياضة)</option>
+<option value="1.375" selected>نشاط خفيف (رياضة 1–3 أيام)</option>
+<option value="1.55">نشاط متوسط (رياضة 3–5 أيام)</option>
+<option value="1.725">نشاط عالي (رياضة 6–7 أيام)</option>
+<option value="1.9">نشاط عالي جدًا (مجهود بدني شاق)</option>
+</select></div>
+<div class="full"><label for="goal">هدفك</label>
+<select id="goal"><option value="keep">تثبيت الوزن</option><option value="lose">تخسيس</option></select></div>
+<div class="full hide" id="rateBox"><label for="rate">سرعة النزول المطلوبة</label>
+<select id="rate"><option value="0.25">هادئة (٠٫٢٥ كجم في الأسبوع)</option><option value="0.5" selected>متوسطة (٠٫٥ كجم في الأسبوع)</option><option value="0.75">سريعة (٠٫٧٥ كجم في الأسبوع)</option></select></div>
+</div>
+<button class="go" id="calc" type="button">احسب</button>
+<p class="err" id="err" role="alert"></p>
+</div>
+
+<div id="out">
+<div class="card">
+<h2>مؤشر كتلة الجسم</h2>
+<div class="bmi"><b id="bmi"></b><span class="tag" id="cat"></span></div>
+<div class="bar"><i id="mark"></i></div>
+<div class="scale"><span>١٥</span><span>١٨٫٥</span><span>٢٥</span><span>٣٠</span><span>٤٠</span></div>
+<div class="stats">
+<div class="stat"><span>الوزن المثالي التقريبي</span><b id="ideal"></b></div>
+<div class="stat"><span>نسبة الزيادة عن المثالي</span><b id="excess"></b></div>
+<div class="stat"><span>المدى الصحي للوزن</span><b id="range"></b></div>
+<div class="stat"><span>معدل الحرق (BMR)</span><b id="bmr"></b></div>
+</div>
+<p class="note">الوزن المثالي محسوب عند مؤشر كتلة ٢٢٫٥. نسبة الزيادة = (وزنك − المثالي) ÷ المثالي.</p>
+</div>
+
+<div class="card">
+<h2>سعراتك اليومية</h2>
+<div class="stats">
+<div class="stat"><span>السعرات لتثبيت الوزن (TDEE)</span><b id="tdee"></b></div>
+<div class="stat" id="tgtBox"><span id="tgtLbl"></span><b id="tgt"></b></div>
+</div>
+<p class="note" id="lossNote"></p>
+</div>
+<div class="card">
+<h2>الماكروز اليومية</h2>
+<div class="stats3">
+<div class="stat"><span>بروتين</span><b id="pro"></b></div>
+<div class="stat"><span>كارب</span><b id="carb"></b></div>
+<div class="stat"><span>دهون</span><b id="fat"></b></div>
+</div>
+<p class="note" id="macNote"></p>
+</div>
+
+<div class="card">
+<h2>توزيع السعرات والماكروز على الوجبات</h2>
+<div id="meals"></div>
+<p class="note">توزيع إرشادي. الأرقام تقديرية وبتفرق من شخص لآخر، وللحالات المرضية أو الحمل أو الرضاعة لازم متابعة مع أخصائي تغذية.</p>
+</div>
+</div>
+<footer>منظومة دكتور دايت، <a href="https://www.facebook.com/dr.ramy12" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></footer>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n){return Math.round(n).toLocaleString('ar-EG')};
+var f1=function(n){return (Math.round(n*10)/10).toLocaleString('ar-EG')};
+$('goal').addEventListener('change',function(){$('rateBox').classList.toggle('hide',this.value!=='lose')});
+$('calc').addEventListener('click',function(){
+  var sex=document.querySelector('input[name=sex]:checked').value;
+  var age=+$('age').value,h=+$('h').value,w=+$('w').value,act=+$('act').value;
+  var err=$('err');err.textContent='';
+  if(!(age>=15&&age<=100)){err.textContent='اكتب سن من ١٥ إلى ١٠٠ سنة.';return}
+  if(!(h>=120&&h<=230)){err.textContent='اكتب طول بالسنتيمتر بين ١٢٠ و٢٣٠.';return}
+  if(!(w>=30&&w<=300)){err.textContent='اكتب وزن بالكيلو بين ٣٠ و٣٠٠.';return}
+  var m=h/100,bmi=w/(m*m);
+  var cat,col;
+  if(bmi<18.5){cat='نحافة';col='var(--warn)'}
+  else if(bmi<25){cat='وزن طبيعي';col='var(--ok)'}
+  else if(bmi<30){cat='وزن زائد';col='var(--warn)'}
+  else if(bmi<35){cat='سمنة درجة أولى';col='var(--bad)'}
+  else if(bmi<40){cat='سمنة درجة ثانية';col='var(--bad)'}
+  else{cat='سمنة مفرطة';col='var(--bad)'}
+  $('bmi').textContent=f1(bmi);$('cat').textContent=cat;$('cat').style.color=col;
+  var p=Math.min(Math.max((bmi-15)/25,0),1)*100;
+  $('mark').style.left=p+'%';
+  var ideal=22.5*m*m,ex=(w-ideal)/ideal*100;
+  $('ideal').textContent=f1(ideal)+' كجم';
+  $('excess').textContent=ex>0?f1(ex)+'٪ ('+f1(w-ideal)+' كجم)':'لا توجد زيادة';
+  $('range').textContent=f1(18.5*m*m)+' – '+f1(24.9*m*m);
+  var bmr=10*w+6.25*h-5*age+(sex==='m'?5:-161);
+  var tdee=bmr*act;
+  $('bmr').textContent=fmt(bmr)+' سعر';
+  $('tdee').textContent=fmt(tdee)+' سعر';
+  var target=tdee,lose=$('goal').value==='lose';
+  var note='';
+  if(lose){
+    var rate=+$('rate').value;
+    var deficit=rate*7700/7;
+    var floor=sex==='m'?1500:1200;
+    target=tdee-deficit;
+    if(target<floor){target=Math.min(floor,tdee);note='السعرات المطلوبة للسرعة دي أقل من الحد الآمن، فاتضبطت على أقل حد آمن ('+fmt(floor)+' سعر). النزول هيبقى أبطأ شوية. '}
+    var real=(tdee-target)*7/7700;
+    note+='العجز اليومي حوالي '+fmt(tdee-target)+' سعر، يعني نزول متوقع قرابة '+f1(real)+' كجم في الأسبوع.';
+    if(bmi<18.5){note='مؤشر كتلتك أقل من الطبيعي، التخسيس مش مناسب غالبًا. استشر أخصائي تغذية.'}
+    $('tgtLbl').textContent='سعراتك للتخسيس';
+  }else{
+    $('tgtLbl').textContent='السعرات المستهدفة';
+    note='ده الاحتياج التقريبي للحفاظ على وزنك الحالي.';
+  }
+  $('tgt').textContent=fmt(target)+' سعر';
+  $('lossNote').textContent=note;
+  var meals=[['الفطار',.25],['سناك صباحي',.10],['الغدا',.35],['سناك مسائي',.10],['العشا',.20]];
+  var refW=bmi>=25?ideal+0.25*(w-ideal):w;
+  var pro=(lose?1.6:1.2)*refW,fat=0.25*target/9,carb=Math.max((target-pro*4-fat*9)/4,0);
+  $('pro').textContent=fmt(pro)+' جم';$('carb').textContent=fmt(carb)+' جم';$('fat').textContent=fmt(fat)+' جم';
+  $('macNote').textContent='البروتين '+(lose?'١٫٦':'١٫٢')+' جم لكل كجم من وزن مرجعي'+(bmi>=25?' (معدّل لأن وزنك أعلى من المثالي)':'')+'، الدهون ٢٥٪ من السعرات، والباقي كارب.';
+  $('meals').innerHTML=meals.map(function(x){var r=x[1];return '<div class="meal"><span>'+x[0]+' ('+Math.round(r*100).toLocaleString('ar-EG')+'٪)</span><b>'+fmt(target*r)+' سعر</b><em class="mm">بروتين '+fmt(pro*r)+' جم، كارب '+fmt(carb*r)+' جم، دهون '+fmt(fat*r)+' جم</em></div>'}).join('');
+  $('out').style.display='block';
+  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+});
+})();
+</script>
+</body>
+</html>
