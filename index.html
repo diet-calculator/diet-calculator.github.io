@@ -3,33 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>حاسبة مؤشر الكتلة والسعرات</title>
-<meta name="claude:search" content="حاسبة تغذية بالعربية: تدخل السن والوزن والطول والنوع ومستوى النشاط، فتحسب مؤشر كتلة الجسم ونسبة الزيادة عن الوزن المثالي ومعدل الحرق والسعرات اليومية، وتقترح سعرات للتخسيس وتوزعها على الوجبات مع جرامات البروتين والكارب والدهون، بهوية منظومة دكتور دايت.">
+<title>دليلك لحياة أفضل | دكتور دايت</title>
+<meta name="claude:search" content="حاسبة تغذية بالعربية من دكتور دايت: تدخل السن والوزن والطول ومستوى النشاط وهدفك (تخسيس أو زيادة أو تثبيت)، فتحسب مؤشر كتلة الجسم ومعدل الحرق والسعرات اليومية وتوزعها على الوجبات، مع أمثلة أكل للبروتين والكارب والدهون ورسالة تشجيع.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6f5;--card:#fff;--ink:#12302f;--mute:#5d7573;--line:#d5e0de;--acc:#0f6b66;--acc2:#e0a030;--ok:#2e8b57;--warn:#c77d12;--bad:#b8402f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b1a;--card:#162826;--ink:#e6f1ef;--mute:#92aeab;--line:#2a4240;--acc:#4cc2b8;--acc2:#e8b04a;--ok:#5cc58a;--warn:#e8b04a;--bad:#ee7a67;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1b1a;--card:#162826;--ink:#e6f1ef;--mute:#92aeab;--line:#2a4240;--acc:#4cc2b8;--acc2:#e8b04a;--ok:#5cc58a;--warn:#e8b04a;--bad:#ee7a67;color-scheme:dark}
+:root{--bg:#f3f6f5;--card:#fff;--ink:#12302f;--mute:#5d7573;--line:#d5e0de;--acc:#0f6b66;--ok:#2e8b57;--warn:#c77d12;--bad:#b8402f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b1a;--card:#162826;--ink:#e6f1ef;--mute:#92aeab;--line:#2a4240;--acc:#4cc2b8;--ok:#5cc58a;--warn:#e8b04a;--bad:#ee7a67;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b1a;--card:#162826;--ink:#e6f1ef;--mute:#92aeab;--line:#2a4240;--acc:#4cc2b8;--ok:#5cc58a;--warn:#e8b04a;--bad:#ee7a67;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.7}
 main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:1.7rem;font-weight:800;margin:8px 0 4px}
 .sub{color:var(--mute);margin:0 0 20px}
+.brand{display:flex;align-items:center;gap:12px;padding:12px 0 14px;border-bottom:2px solid var(--acc);margin-bottom:12px}
+.logo{width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:1.9rem;font-weight:800;flex:none}
+.brand b{display:block;font-size:1.25rem;font-weight:800;line-height:1.3}
+.brand span{color:var(--mute);font-size:.85rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
 input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .full{grid-column:1/-1}
 .seg{display:flex;gap:8px}
-.seg input{position:absolute;opacity:0}
+.seg input{position:absolute;opacity:0;width:1px}
 .seg label{flex:1;text-align:center;margin:0;padding:10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
 .seg input:checked+label{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .seg input:focus-visible+label{outline:2px solid var(--acc);outline-offset:1px}
 .go{width:100%;margin-top:16px;padding:12px;font:inherit;font-weight:800;font-size:1.05rem;background:var(--acc);color:var(--card);border:0;border-radius:10px;cursor:pointer}
 .err{color:var(--bad);margin:10px 0 0;min-height:1.2em;font-size:.9rem}
 #out{display:none}
+.tip{border-inline-start:5px solid var(--acc);font-weight:600;font-size:1.05rem}
 .bmi{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .bmi b{font-size:3rem;font-weight:800;line-height:1}
 .tag{font-weight:800}
@@ -37,21 +42,39 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outli
 .bar i{position:absolute;top:-5px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
 .scale{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mute);direction:ltr}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
 .stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .stat span{display:block;font-size:.8rem;color:var(--mute)}
 .stat b{font-size:1.25rem}
+.stat small{display:block;font-size:.78rem;color:var(--mute);line-height:1.5;margin-top:2px}
 h2{font-size:1.1rem;margin:0 0 8px}
-.meal{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+h3{font-size:1rem;margin:14px 0 2px}
+.meal{display:flex;justify-content:space-between;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line)}
 .meal:last-child{border:0}
+.mm{flex-basis:100%;font-style:normal;font-size:.8rem;color:var(--mute)}
 .note{font-size:.82rem;color:var(--mute);margin:10px 0 0}
+.d{font-size:.88rem;color:var(--mute);margin:0 0 4px}
+.ex ul{margin:4px 0 0;padding-inline-start:20px}
+.ex li{font-size:.92rem}
 .hide{display:none}
-.brand{display:flex;align-items:center;gap:12px;padding:12px 0 14px;border-bottom:2px solid var(--acc);margin-bottom:12px}.logo{width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:1.9rem;font-weight:800;flex:none}.brand b{display:block;font-size:1.25rem;font-weight:800;line-height:1.3}.brand span{color:var(--mute);font-size:.85rem}.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}.meal{flex-wrap:wrap}.mm{flex-basis:100%;font-style:normal;font-size:.8rem;color:var(--mute)}footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:8px}footer a{color:var(--acc);font-weight:600}</style>
+.fb{text-align:center;border:2px solid #1877f2}
+.fb p{margin:0 0 12px;font-weight:600}
+.fbtn{display:inline-block;background:#1877f2;color:#fff;text-decoration:none;font-weight:800;padding:12px 26px;border-radius:10px;font-size:1.05rem}
+footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:8px}
+footer a{color:var(--acc);font-weight:600}
+.hero{margin-bottom:16px}
+body.sport{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%20fill%3D%27none%27%20stroke%3D%27%25232e9a92%27%20stroke-opacity%3D%27.12%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2720%27%20y%3D%2720%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2711%27%2F%3E%3Cpath%20d%3D%27M32%2044a14%2014%200%200%201%2028%200%27%2F%3E%3Cpath%20d%3D%27M46%2048l6-9%27%2F%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%2746%27%20r%3D%2724%27%2F%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%2746%27%20r%3D%278%27%2F%3E%3Cpath%20d%3D%27M184%2046h40v12h-40M194%2046v7M204%2046v7M214%2046v7%27%2F%3E%3Cpath%20d%3D%27M28%20178h64M36%20162v32M48%20156v44M72%20156v44M84%20162v32%27%2F%3E%3Cpath%20d%3D%27M170%20150c-15%2019-22%2028-22%2038a22%2022%200%200%200%2044%200c0-10-7-19-22-38z%27%2F%3E%3C%2Fsvg%3E");background-size:200px}
+.sport .hero{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.2%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2720%27%20y%3D%2720%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2711%27%2F%3E%3Cpath%20d%3D%27M32%2044a14%2014%200%200%201%2028%200%27%2F%3E%3Cpath%20d%3D%27M46%2048l6-9%27%2F%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%2746%27%20r%3D%2724%27%2F%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%2746%27%20r%3D%278%27%2F%3E%3Cpath%20d%3D%27M184%2046h40v12h-40M194%2046v7M204%2046v7M214%2046v7%27%2F%3E%3Cpath%20d%3D%27M28%20178h64M36%20162v32M48%20156v44M72%20156v44M84%20162v32%27%2F%3E%3Cpath%20d%3D%27M170%20150c-15%2019-22%2028-22%2038a22%2022%200%200%200%2044%200c0-10-7-19-22-38z%27%2F%3E%3C%2Fsvg%3E"),linear-gradient(135deg,#0f6b66,#0a403d);background-size:180px,auto;border-radius:14px;padding:14px 16px 6px;color:#fff}
+.sport .hero .brand{border-bottom-color:rgba(255,255,255,.5)}
+.sport .hero .brand span,.sport .hero .sub{color:rgba(255,255,255,.88)}
+.sport .hero .logo{background:#fff;color:#0f6b66}
+</style>
 </head>
-<body>
+<body class="sport">
 <main>
-<div class="brand"><div class="logo" aria-hidden="true">د</div><div><b>دكتور دايت</b><span>الدكتور رامي عطية، استشاري التغذية العلاجية</span></div></div>
-<h1>حاسبة الوزن والسعرات</h1>
-<p class="sub">اكتب بياناتك وهتعرف مؤشر كتلة الجسم، معدل الحرق، واحتياجك اليومي من السعرات.</p>
+<header class="hero"><div class="brand"><div class="logo" aria-hidden="true">د</div><div><b>دكتور دايت</b><span>الدكتور رامي عطية، استشاري التغذية العلاجية</span></div></div>
+<h1>دليلك لحياة أفضل</h1>
+<p class="sub">اكتب بياناتك وهتعرف مؤشر كتلة الجسم، معدل الحرق، واحتياجك اليومي من السعرات.</p></header>
 
 <div class="card">
 <div class="grid">
@@ -59,7 +82,7 @@ h2{font-size:1.1rem;margin:0 0 8px}
 <div class="seg"><input type="radio" name="sex" id="m" value="m" checked><label for="m">ذكر</label><input type="radio" name="sex" id="f" value="f"><label for="f">أنثى</label></div></div>
 <div><label for="age">السن (سنة)</label><input id="age" type="number" inputmode="numeric" min="15" max="100"></div>
 <div><label for="h">الطول (سم)</label><input id="h" type="number" inputmode="decimal" min="120" max="230"></div>
-<div class="full"><label for="w">الوزن (كجم)</label><input id="w" type="number" inputmode="decimal" min="30" max="300"></div>
+<div class="full"><label for="w">الوزن الحالي (كجم)</label><input id="w" type="number" inputmode="decimal" min="30" max="300"></div>
 <div class="full"><label for="act">مستوى النشاط</label>
 <select id="act">
 <option value="1.2">قليل الحركة (شغل مكتبي، بدون رياضة)</option>
@@ -68,16 +91,21 @@ h2{font-size:1.1rem;margin:0 0 8px}
 <option value="1.725">نشاط عالي (رياضة 6–7 أيام)</option>
 <option value="1.9">نشاط عالي جدًا (مجهود بدني شاق)</option>
 </select></div>
-<div class="full"><label for="goal">هدفك</label>
-<select id="goal"><option value="keep">تثبيت الوزن</option><option value="lose">تخسيس</option></select></div>
-<div class="full hide" id="rateBox"><label for="rate">سرعة النزول المطلوبة</label>
-<select id="rate"><option value="0.25">هادئة (٠٫٢٥ كجم في الأسبوع)</option><option value="0.5" selected>متوسطة (٠٫٥ كجم في الأسبوع)</option><option value="0.75">سريعة (٠٫٧٥ كجم في الأسبوع)</option></select></div>
+<div class="full"><label for="goal">عايز إيه؟</label>
+<select id="goal"><option value="keep">أثبّت وزني</option><option value="lose">أنزّل وزني</option><option value="gain">أزوّد وزني</option></select></div>
+<div class="full hide" id="planBox"><div class="grid">
+<div><label for="tw">عايز توصل لوزن كام؟ (كجم)</label><input id="tw" type="number" inputmode="decimal" min="30" max="300"></div>
+<div><label for="mo">في كام شهر؟</label>
+<select id="mo"><option value="1">شهر</option><option value="2">شهرين</option><option value="3" selected>٣ شهور</option><option value="4">٤ شهور</option><option value="6">٦ شهور</option><option value="9">٩ شهور</option><option value="12">سنة</option></select></div>
+</div></div>
 </div>
 <button class="go" id="calc" type="button">احسب</button>
 <p class="err" id="err" role="alert"></p>
 </div>
 
 <div id="out">
+<div class="card tip" id="tip"></div>
+
 <div class="card">
 <h2>مؤشر كتلة الجسم</h2>
 <div class="bmi"><b id="bmi"></b><span class="tag" id="cat"></span></div>
@@ -85,54 +113,89 @@ h2{font-size:1.1rem;margin:0 0 8px}
 <div class="scale"><span>١٥</span><span>١٨٫٥</span><span>٢٥</span><span>٣٠</span><span>٤٠</span></div>
 <div class="stats">
 <div class="stat"><span>الوزن المثالي التقريبي</span><b id="ideal"></b></div>
-<div class="stat"><span>نسبة الزيادة عن المثالي</span><b id="excess"></b></div>
+<div class="stat"><span>الفرق عن الوزن المثالي</span><b id="excess"></b></div>
 <div class="stat"><span>المدى الصحي للوزن</span><b id="range"></b></div>
-<div class="stat"><span>معدل الحرق (BMR)</span><b id="bmr"></b></div>
+<div class="stat"><span>معدل الحرق التقديري</span><b id="bmr"></b><small id="bmrIdeal"></small></div>
 </div>
-<p class="note">الوزن المثالي محسوب عند مؤشر كتلة ٢٢٫٥. نسبة الزيادة = (وزنك − المثالي) ÷ المثالي.</p>
+<p class="note">الوزن المثالي محسوب عند مؤشر كتلة ٢٢٫٥. معدل الحرق هو السعرات اللي جسمك بيحرقها وهو في راحة تامة.</p>
 </div>
 
 <div class="card">
 <h2>سعراتك اليومية</h2>
 <div class="stats">
-<div class="stat"><span>السعرات لتثبيت الوزن (TDEE)</span><b id="tdee"></b></div>
-<div class="stat" id="tgtBox"><span id="tgtLbl"></span><b id="tgt"></b></div>
+<div class="stat"><span>السعرات لتثبيت الوزن</span><b id="tdee"></b></div>
+<div class="stat"><span id="tgtLbl"></span><b id="tgt"></b></div>
 </div>
 <p class="note" id="lossNote"></p>
 </div>
-<div class="card">
-<h2>الماكروز اليومية</h2>
+
+<div class="card ex">
+<h2>أكلك اليومي</h2>
+<p class="d">كل نوع أكل فيه 3 عناصر أساسية، وده المطلوب منك يوميًا:</p>
 <div class="stats3">
 <div class="stat"><span>بروتين</span><b id="pro"></b></div>
-<div class="stat"><span>كارب</span><b id="carb"></b></div>
+<div class="stat"><span>كارب (نشويات)</span><b id="carb"></b></div>
 <div class="stat"><span>دهون</span><b id="fat"></b></div>
 </div>
-<p class="note" id="macNote"></p>
+<div id="exs"></div>
+<p class="note">الكميات تقريبية وبتتغير حسب طريقة الطبخ. اخلط بين المصادر زي ما تحب وبدّل مصدر بمصدر. ده مثال مش نظام ثابت.</p>
 </div>
 
 <div class="card">
-<h2>توزيع السعرات والماكروز على الوجبات</h2>
+<h2>توزيع السعرات على الوجبات</h2>
 <div id="meals"></div>
-<p class="note">توزيع إرشادي. الأرقام تقديرية وبتفرق من شخص لآخر، وللحالات المرضية أو الحمل أو الرضاعة لازم متابعة مع أخصائي تغذية.</p>
+<p class="note">توزيع إرشادي. للحالات المرضية أو الحمل أو الرضاعة لازم متابعة مع أخصائي تغذية.</p>
+</div>
+
+<div class="card fb">
+<p>الأرقام دي أول الطريق، لكن كل جسم له ظروفه. لما نعرف تفاصيلك أكتر نقدر نرتّب لك خطوات تمشي مع يومك. نصايحنا وأفكارنا بتلاقيها على صفحتنا.</p>
+<a class="fbtn" href="https://www.facebook.com/share/1AVPmxWXQK/" target="_blank" rel="noopener">كمّل معانا على صفحتنا</a>
 </div>
 </div>
-<footer>منظومة دكتور دايت، <a href="https://www.facebook.com/dr.ramy12" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></footer>
+<footer>منظومة دكتور دايت</footer>
 </main>
 
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var fmt=function(n){return Math.round(n).toLocaleString('ar-EG')};
-var f1=function(n){return (Math.round(n*10)/10).toLocaleString('ar-EG')};
-$('goal').addEventListener('change',function(){$('rateBox').classList.toggle('hide',this.value!=='lose')});
+var A=function(n){return n.toLocaleString('ar-EG')};
+var fmt=function(n){return A(Math.round(n))};
+var f1=function(n){return A(Math.round(n*10)/10)};
+var MSG={
+lose:['كل خطوة صغيرة بتقربك لهدفك، كمّل!','النزول الثابت أحسن من السريع، وبيخلي النتيجة تفضل معاك.','اشرب مية كتير النهارده، جسمك هيشكرك.','الأكل الصح مش حرمان، ده اختيار ذكي لصحتك.','لو غلطت في وجبة، كمّل في اللي بعدها وماتبصش وراك.'],
+gain:['الزيادة الصحية بتيجي بالأكل الكويس والتمرين، وإنت ماشي صح.','كل وجباتك في معادها، العضلات بتتبني بالصبر.','النوم الكويس نص النتيجة، نام ٧ ساعات على الأقل.','ماتستعجلش، الزيادة المظبوطة بتدوم أطول.'],
+keep:['الحفاظ على الوزن إنجاز مش أقل من النزول، كمّل!','عادات صغيرة كل يوم بتعمل فرق كبير.','حافظ على الحركة، حتى مشي نص ساعة بيفرق.'],
+all:['صحتك أغلى من أي رقم على الميزان.','ابدأ من النهارده، مش من أول الشهر.','إنت أقوى من أي عذر، يلا بينا!','جسمك بيسمع كل كلمة بتقولها له، قول له كلام حلو.']
+};
+var PRO=[['فراخ أو لحمة أو سمك (مطبوخ)',.4,27,'g'],['بيض',.25,6,'بيضة'],['زبادي أو لبن',.2,8,'كوب'],['فول أو عدس أو حمص (مطبوخ)',.15,8,'g']];
+var CAR=[['رز أو مكرونة (مطبوخة)',.4,28,'g'],['عيش بلدي',.25,30,'رغيف صغير'],['بطاطس أو بطاطا (مسلوقة)',.2,20,'g'],['فاكهة (موزة متوسطة مثلًا)',.15,25,'حبة']];
+var FAT=[['زيت زيتون أو زيت عادي',.4,14,'معلقة كبيرة'],['مكسرات (لوز أو جوز)',.35,50,'g'],['جبنة شيدر أو رومي',.25,30,'g']];
+function list(total,items){
+  return '<ul>'+items.map(function(x){
+    var v=total*x[1],txt;
+    if(x[3]==='g'){txt=fmt(Math.max(10,Math.round(v/(x[2]/100)/10)*10))+' جم'}
+    else{var c=Math.max(1,Math.round(v/x[2]));txt=A(c)+' '+x[3]}
+    return '<li>'+x[0]+': '+txt+'</li>'}).join('')+'</ul>';
+}
+function block(t,total,desc,items){
+  return '<h3>'+t+' '+fmt(total)+' جم</h3><p class="d">'+desc+'</p>'+list(total,items);
+}
+$('goal').addEventListener('change',function(){$('planBox').classList.toggle('hide',this.value==='keep')});
 $('calc').addEventListener('click',function(){
   var sex=document.querySelector('input[name=sex]:checked').value;
   var age=+$('age').value,h=+$('h').value,w=+$('w').value,act=+$('act').value;
+  var goal=$('goal').value,tw=+$('tw').value,mo=+$('mo').value;
   var err=$('err');err.textContent='';
   if(!(age>=15&&age<=100)){err.textContent='اكتب سن من ١٥ إلى ١٠٠ سنة.';return}
   if(!(h>=120&&h<=230)){err.textContent='اكتب طول بالسنتيمتر بين ١٢٠ و٢٣٠.';return}
   if(!(w>=30&&w<=300)){err.textContent='اكتب وزن بالكيلو بين ٣٠ و٣٠٠.';return}
-  var m=h/100,bmi=w/(m*m);
+  var m=h/100,bmi=w/(m*m),ideal=22.5*m*m;
+  if(goal!=='keep'){
+    if(!(tw>=30&&tw<=300)){err.textContent='اكتب الوزن اللي عايز توصله.';return}
+    if(goal==='lose'&&tw>=w){err.textContent='الوزن المطلوب لازم يكون أقل من وزنك الحالي.';return}
+    if(goal==='gain'&&tw<=w){err.textContent='الوزن المطلوب لازم يكون أكتر من وزنك الحالي.';return}
+    if(goal==='lose'&&tw<18.5*m*m){err.textContent='الوزن ده قليل على طولك. أقل وزن صحي ليك حوالي '+f1(18.5*m*m)+' كجم.';return}
+  }
   var cat,col;
   if(bmi<18.5){cat='نحافة';col='var(--warn)'}
   else if(bmi<25){cat='وزن طبيعي';col='var(--ok)'}
@@ -141,40 +204,43 @@ $('calc').addEventListener('click',function(){
   else if(bmi<40){cat='سمنة درجة ثانية';col='var(--bad)'}
   else{cat='سمنة مفرطة';col='var(--bad)'}
   $('bmi').textContent=f1(bmi);$('cat').textContent=cat;$('cat').style.color=col;
-  var p=Math.min(Math.max((bmi-15)/25,0),1)*100;
-  $('mark').style.left=p+'%';
-  var ideal=22.5*m*m,ex=(w-ideal)/ideal*100;
+  $('mark').style.left=Math.min(Math.max((bmi-15)/25,0),1)*100+'%';
+  var ex=(w-ideal)/ideal*100;
   $('ideal').textContent=f1(ideal)+' كجم';
-  $('excess').textContent=ex>0?f1(ex)+'٪ ('+f1(w-ideal)+' كجم)':'لا توجد زيادة';
+  $('excess').textContent=ex>0.5?'زيادة '+f1(ex)+'٪ ('+f1(w-ideal)+' كجم)':(ex<-0.5?'أقل بـ '+f1(-ex)+'٪ ('+f1(ideal-w)+' كجم)':'قريب من المثالي');
   $('range').textContent=f1(18.5*m*m)+' – '+f1(24.9*m*m);
-  var bmr=10*w+6.25*h-5*age+(sex==='m'?5:-161);
-  var tdee=bmr*act;
+  var off=-5*age+(sex==='m'?5:-161);
+  var bmr=10*w+6.25*h+off,bmrI=10*ideal+6.25*h+off,tdee=bmr*act;
   $('bmr').textContent=fmt(bmr)+' سعر';
+  $('bmrIdeal').textContent='الطبيعي لحالتك من '+fmt(bmr*0.9)+' إلى '+fmt(bmr*1.1)+' سعر. الرقم الفعلي بيختلف من شخص لشخص حسب العضلات والغدة وأنظمة الأكل السابقة. وعند وزنك المثالي ('+f1(ideal)+' كجم) يبقى حوالي '+fmt(bmrI)+' سعر.';
   $('tdee').textContent=fmt(tdee)+' سعر';
-  var target=tdee,lose=$('goal').value==='lose';
-  var note='';
-  if(lose){
-    var rate=+$('rate').value;
-    var deficit=rate*7700/7;
-    var floor=sex==='m'?1500:1200;
-    target=tdee-deficit;
-    if(target<floor){target=Math.min(floor,tdee);note='السعرات المطلوبة للسرعة دي أقل من الحد الآمن، فاتضبطت على أقل حد آمن ('+fmt(floor)+' سعر). النزول هيبقى أبطأ شوية. '}
-    var real=(tdee-target)*7/7700;
-    note+='العجز اليومي حوالي '+fmt(tdee-target)+' سعر، يعني نزول متوقع قرابة '+f1(real)+' كجم في الأسبوع.';
-    if(bmi<18.5){note='مؤشر كتلتك أقل من الطبيعي، التخسيس مش مناسب غالبًا. استشر أخصائي تغذية.'}
-    $('tgtLbl').textContent='سعراتك للتخسيس';
-  }else{
-    $('tgtLbl').textContent='السعرات المستهدفة';
-    note='ده الاحتياج التقريبي للحفاظ على وزنك الحالي.';
+  var target=tdee,note='',lbl='السعرات المستهدفة';
+  if(goal==='keep'){note='ده احتياجك التقريبي للحفاظ على وزنك الحالي.'}
+  else{
+    var diff=Math.abs(tw-w),rate=diff/(mo*4.345);
+    var safe=goal==='lose'?Math.min(1,0.01*w):0.5;
+    if(rate>safe){rate=safe;note='المدة دي سريعة ومش آمنة على صحتك، فحسبنالك أسرع معدل آمن. '}
+    var delta=rate*7700/7;
+    if(goal==='lose'){
+      lbl='سعراتك للنزول';
+      var floor=sex==='m'?1500:1200;
+      target=tdee-delta;
+      if(target<floor){target=Math.min(floor,tdee);rate=(tdee-target)*7/7700;note+='السعرات اتضبطت على أقل حد آمن ('+fmt(floor)+' سعر). '}
+    }else{lbl='سعراتك للزيادة';target=tdee+delta}
+    var real=diff/(rate*4.345);
+    note+='هتوصل لـ '+f1(tw)+' كجم في حوالي '+f1(real)+' شهر، يعني '+(goal==='lose'?'نزول':'زيادة')+' حوالي '+f1(rate*4.345)+' كجم في الشهر.';
   }
+  $('tgtLbl').textContent=lbl;
   $('tgt').textContent=fmt(target)+' سعر';
   $('lossNote').textContent=note;
-  var meals=[['الفطار',.25],['سناك صباحي',.10],['الغدا',.35],['سناك مسائي',.10],['العشا',.20]];
   var refW=bmi>=25?ideal+0.25*(w-ideal):w;
-  var pro=(lose?1.6:1.2)*refW,fat=0.25*target/9,carb=Math.max((target-pro*4-fat*9)/4,0);
+  var pro=(goal==='keep'?1.2:1.6)*refW,fat=0.25*target/9,carb=Math.max((target-pro*4-fat*9)/4,0);
   $('pro').textContent=fmt(pro)+' جم';$('carb').textContent=fmt(carb)+' جم';$('fat').textContent=fmt(fat)+' جم';
-  $('macNote').textContent='البروتين '+(lose?'١٫٦':'١٫٢')+' جم لكل كجم من وزن مرجعي'+(bmi>=25?' (معدّل لأن وزنك أعلى من المثالي)':'')+'، الدهون ٢٥٪ من السعرات، والباقي كارب.';
-  $('meals').innerHTML=meals.map(function(x){var r=x[1];return '<div class="meal"><span>'+x[0]+' ('+Math.round(r*100).toLocaleString('ar-EG')+'٪)</span><b>'+fmt(target*r)+' سعر</b><em class="mm">بروتين '+fmt(pro*r)+' جم، كارب '+fmt(carb*r)+' جم، دهون '+fmt(fat*r)+' جم</em></div>'}).join('');
+  $('exs').innerHTML=block('بروتين',pro,'مهم لبناء العضلات وبيشبّعك، وبيكون عبارة عن:',PRO)+block('كارب',carb,'مهم للطاقة والنشاط طول اليوم، وبيكون عبارة عن:',CAR)+block('دهون',fat,'مهمة للهرمونات وامتصاص الفيتامينات، وبتكون عبارة عن:',FAT);
+  var meals=[['الفطار',.25],['سناك صباحي',.10],['الغدا',.35],['سناك مسائي',.10],['العشا',.20]];
+  $('meals').innerHTML=meals.map(function(x){var r=x[1];return '<div class="meal"><span>'+x[0]+' ('+A(Math.round(r*100))+'٪)</span><b>'+fmt(target*r)+' سعر</b><em class="mm">بروتين '+fmt(pro*r)+' جم، كارب '+fmt(carb*r)+' جم، دهون '+fmt(fat*r)+' جم</em></div>'}).join('');
+  var pool=MSG[goal].concat(MSG.all);
+  $('tip').textContent='💚 '+pool[Math.floor(Math.random()*pool.length)];
   $('out').style.display='block';
   $('out').scrollIntoView({behavior:'smooth',block:'start'});
 });
