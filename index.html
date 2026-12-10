@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1418289830141690');
+fbq('init','1418289830141690');
+fbq('track','PageView');
+</script>
+<!-- End Meta Pixel Code -->
 <title>دليلك لحياة أفضل | دكتور دايت</title>
 <meta name="claude:search" content="حاسبة تغذية بالعربية من دكتور دايت: تدخل السن والوزن والطول ومستوى النشاط وهدفك (تخسيس أو زيادة أو تثبيت)، فتحسب مؤشر كتلة الجسم ومعدل الحرق والسعرات اليومية وتوزعها على الوجبات، مع أمثلة أكل للبروتين والكارب والدهون ورسالة تشجيع.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -265,7 +280,7 @@ $('calc').addEventListener('click',function(){
   var pool=MSG[goal].concat(MSG.all);
   $('tip').textContent='💚 '+pool[Math.floor(Math.random()*pool.length)];
   var go=$('calc');
-  var show=function(){go.disabled=false;go.textContent='احسب';$('slg').textContent=SL[Math.floor(Math.random()*SL.length)];$('out').style.display='block';$('out').scrollIntoView({behavior:'smooth',block:'start'})};
+  var show=function(){go.disabled=false;go.textContent='احسب';$('slg').textContent=SL[Math.floor(Math.random()*SL.length)];$('out').style.display='block';$('out').scrollIntoView({behavior:'smooth',block:'start'});try{var dn=false;try{dn=localStorage.getItem('dd_lead')==='1'}catch(e){}if(!dn&&!window.__ddl&&window.fbq){window.__ddl=1;fbq('track','Lead');try{localStorage.setItem('dd_lead','1')}catch(e){}}}catch(e){}};
   var fail=function(){go.disabled=false;go.textContent='احسب';$('out').style.display='none';err.textContent='مقدرناش نحفظ بياناتك. اتأكد من النت وجرّب تاني.'};
   var d={name:nm,phone:phn,gov:gv,age:age,sex:sex==='m'?'ذكر':'أنثى',h:h,w:w,goal:goal==='lose'?'تخسيس':(goal==='gain'?'زيادة':'تثبيت'),tw:(goal==='keep'||!hasT)?'':tw,mo:(goal==='keep'||!hasT)?'':mo,act:$('act').options[$('act').selectedIndex].text,bmi:f1(bmi),kcal:Math.round(target)};
   var key=JSON.stringify(d);
